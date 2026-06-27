@@ -1,7 +1,9 @@
 import { Button, Container, Nav, Navbar } from "react-bootstrap"
 import { NavLink } from "react-router-dom"
+import { useShoppingCart } from "../context/ShoppingCartContext"
 
 export function NavBar() {
+    const { openCart, cartQuantity } = useShoppingCart()
     return <Navbar sticky="top" className="bg-white shodow-sm mb-3">
         <Container>
             <Nav className="me-auto">
@@ -9,7 +11,8 @@ export function NavBar() {
                 <Nav.Link to="/store" as={NavLink}>Store</Nav.Link>
                 <Nav.Link to="/about" as={NavLink}>About</Nav.Link>
             </Nav>
-            <Button 
+            {cartQuantity > 0 && (
+            <Button onClick={openCart}
              style={{ width: "3rem", height: "3rem", position: "relative"}}
              variant="outline-primary"
              className="rounded-circle"
@@ -27,9 +30,9 @@ export function NavBar() {
                     right: "0",
                     transform: "translate(25%, 25%"}}
                 >
-                    3
+                    {cartQuantity}
                 </div>
-            </Button>
+            </Button>)}
         </Container>
     </Navbar>
 }
